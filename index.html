@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a12" />
+  <meta name="description" content="VoiceCraft v3 is a premium text-to-speech studio redesigned with a portfolio-inspired layout, warm colors, saved presets, history, and PWA support." />
+  <title>VoiceCraft v3 — Premium Text to Speech</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="aurora aurora-a"></div>
+  <div class="aurora aurora-b"></div>
+  <div class="aurora aurora-c"></div>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+
+  <div class="app-shell">
+    <nav class="topbar glass tilt-card" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="VoiceCraft home">
+        <span class="brand-mark">◈</span>
+        <span>voicecraft.</span>
+        <small>v3</small>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">☾</button>
+        <button class="icon-btn" id="installBtn" type="button" hidden>Install</button>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#workspace">Studio</a>
+      </div>
+    </nav>
+
+    <header id="top" class="hero section-reveal">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Available in your browser · no API keys</div>
+        <h1>Transform Text Into Natural Speech</h1>
+        <p class="hero-subtitle">A clean, portfolio-inspired text-to-speech studio with multilingual voices, saved presets, reading history, chunked playback, and installable PWA support.</p>
+        <div class="hero-actions">
+          <a href="#workspace" class="btn btn-primary magnetic"><span>Start speaking</span><b>→</b></a>
+          <button id="sampleBtn" class="btn btn-soft magnetic" type="button">Try demo text</button>
+        </div>
+      </div>
+      <div class="hero-device tilt-card" aria-hidden="true">
+        <div class="device-glow"></div>
+        <div class="device-shell">
+          <div class="device-top">
+            <span>VoiceCraft Studio</span>
+            <span class="device-pill">Live Preview</span>
+          </div>
+          <div class="wave-card glass">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="device-stats">
+            <div class="mini-card">12+<small>Languages</small></div>
+            <div class="mini-card">PWA<small>Ready</small></div>
+            <div class="mini-card">Local<small>Presets</small></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-strip section-reveal" aria-label="VoiceCraft highlights">
+      <article class="stat-card"><strong>12+</strong><span>Languages</span></article>
+      <article class="stat-card"><strong>5k</strong><span>Character workspace</span></article>
+      <article class="stat-card"><strong>0</strong><span>API keys needed</span></article>
+      <article class="stat-card"><strong>100%</strong><span>Browser based</span></article>
+    </section>
+
+    <section class="intro-section section-reveal" id="features">
+      <p class="kicker">Find Your Way Around</p>
+      <h2 class="section-title">A Closer Look</h2>
+      <p class="section-copy">The app now follows the same structure as your portfolio: a premium hero, compact proof cards, a focused studio section, feature cards, testimonials, and a clear footer.</p>
+    </section>
+
+    <main id="workspace" class="studio-grid section-reveal">
+      <section class="studio-card glass tilt-card" aria-labelledby="studioTitle">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Voice Studio</p>
+            <h2 id="studioTitle">Create speech</h2>
+          </div>
+          <button id="clearBtn" class="tiny-btn" type="button">Clear</button>
+        </div>
+
+        <div class="input-wrap">
+          <label for="textInput">Text</label>
+          <textarea id="textInput" maxlength="5000" rows="8" placeholder="Type or paste text here. Use Ctrl/⌘ + Enter to speak."></textarea>
+          <div class="text-stats" aria-live="polite">
+            <span id="charCounter">0 / 5000 chars</span>
+            <span id="wordCounter">0 words</span>
+            <span id="durationEstimate">0 sec estimate</span>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="field">
+            <label for="languageSelect">Language</label>
+            <select id="languageSelect">
+              <option value="en-US">English (US)</option>
+              <option value="en-GB">English (UK)</option>
+              <option value="hi-IN">Hindi</option>
+              <option value="es-ES">Spanish</option>
+              <option value="fr-FR">French</option>
+              <option value="de-DE">German</option>
+              <option value="ja-JP">Japanese</option>
+              <option value="zh-CN">Chinese Simplified</option>
+              <option value="pt-BR">Portuguese Brazil</option>
+              <option value="ar-SA">Arabic</option>
+              <option value="ko-KR">Korean</option>
+              <option value="ru-RU">Russian</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="voiceSearch">Voice search</label>
+            <input id="voiceSearch" type="search" placeholder="Search voices..." />
+          </div>
+
+          <div class="field field-wide">
+            <label for="voiceSelect">Voice</label>
+            <select id="voiceSelect"><option>Loading voices...</option></select>
+          </div>
+        </div>
+
+        <div class="slider-grid">
+          <label class="range-card">
+            <span>Speed <b id="rateVal">1.0×</b></span>
+            <input id="rateSlider" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </label>
+          <label class="range-card">
+            <span>Pitch <b id="pitchVal">1.0</b></span>
+            <input id="pitchSlider" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </label>
+          <label class="range-card">
+            <span>Volume <b id="volVal">100%</b></span>
+            <input id="volSlider" type="range" min="0" max="1" step="0.05" value="1" />
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button id="speakBtn" class="btn btn-primary magnetic" type="button"><span>▶ Speak</span></button>
+          <button id="pauseBtn" class="btn btn-soft magnetic" type="button" disabled>Pause</button>
+          <button id="resumeBtn" class="btn btn-soft magnetic" type="button" disabled>Resume</button>
+          <button id="stopBtn" class="btn btn-danger magnetic" type="button" disabled>Stop</button>
+        </div>
+
+        <div class="secondary-row">
+          <button id="downloadBtn" class="tiny-btn" type="button">Play short preview (external)</button>
+          <button id="savePresetBtn" class="tiny-btn" type="button">Save preset</button>
+          <button id="favoriteVoiceBtn" class="tiny-btn" type="button">☆ Favorite voice</button>
+        </div>
+
+        <div class="status-panel" aria-live="polite">
+          <span id="statusDot" class="status-dot ready"></span>
+          <span id="statusText">Ready — enter text and choose a voice.</span>
+        </div>
+
+        <div class="progress-shell" aria-hidden="true"><div id="progressBar"></div></div>
+
+        <div id="readingBox" class="reading-box" hidden>
+          <p id="readingText"></p>
+        </div>
+
+        <div id="audioPlayerWrap" class="audio-wrap" hidden>
+          <label>Audio preview</label>
+          <audio id="audioPlayer" controls></audio>
+          <p>This uses an external short-preview endpoint and is limited to about 200 characters. Use a real TTS API for downloadable audio exports.</p>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="glass panel tilt-card">
+          <div class="panel-title"><h3>Presets</h3><button id="resetSettingsBtn" class="mini-btn">Reset</button></div>
+          <div id="presetList" class="stack-list empty">No presets yet.</div>
+        </section>
+
+        <section class="glass panel tilt-card">
+          <div class="panel-title"><h3>Favorite voices</h3></div>
+          <div id="favoriteList" class="stack-list empty">No favorite voices yet.</div>
+        </section>
+
+        <section class="glass panel tilt-card">
+          <div class="panel-title"><h3>Recent history</h3><button id="clearHistoryBtn" class="mini-btn">Clear</button></div>
+          <div id="historyList" class="stack-list empty">No recent text yet.</div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="feature-strip section-reveal">
+      <article class="feature-card glass tilt-card"><span>01</span><h3>Natural workflow</h3><p>Paste text, choose a voice, tune speed and pitch, then speak in one clean workspace.</p></article>
+      <article class="feature-card glass tilt-card"><span>02</span><h3>Chunked playback</h3><p>Long text is split into manageable chunks for smoother browser speech playback.</p></article>
+      <article class="feature-card glass tilt-card"><span>03</span><h3>Local-first</h3><p>Settings, presets, favorites, and history stay in the browser with no server required.</p></article>
+    </section>
+
+    <section class="testimonial-strip section-reveal" aria-label="Use cases">
+      <article class="testimonial-card glass tilt-card"><p class="kicker">★★★★★</p><blockquote>Perfect for creators who need quick narration drafts, voice previews, or accessibility checks.</blockquote></article>
+      <article class="testimonial-card glass tilt-card"><p class="kicker">★★★★★</p><blockquote>Built like a focused product page: fast, clean, mobile-friendly, and easy to understand.</blockquote></article>
+      <article class="testimonial-card glass tilt-card"><p class="kicker">★★★★★</p><blockquote>Ready for GitHub Pages, Vercel, Netlify, or any static hosting platform.</blockquote></article>
+    </section>
+
+    <footer class="footer"><span>voicecraft. · Static · GitHub Pages ready</span><span>No API keys required · Browser based</span></footer>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
